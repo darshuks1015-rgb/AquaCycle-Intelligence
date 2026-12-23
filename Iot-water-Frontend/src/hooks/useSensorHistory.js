@@ -1,10 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
-import axios from "axios";
+import api from "../api/sensorApi";
 
-const API = "/api/sensor";
 
 const fetchHistory = async () => {
-  const { data } = await axios.get(`${API}/history`);
+  const { data } = await api.get("/sensor/history");
   return data.data;
 };
 

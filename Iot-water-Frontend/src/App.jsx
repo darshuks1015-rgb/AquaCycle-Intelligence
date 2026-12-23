@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 
 import DashboardLayout from "@/layouts/DashboardLayout";
 
@@ -16,8 +16,8 @@ function App() {
     <Routes>
 
       {/* Public Landing Page */}
-      <Route path="/" element={<Landing />} />
-      <Route path="/login" element={<Login />} />
+      <Route path="/" element={import.meta.env.MODE === "demo" ? <Navigate replace to="/dashboard" /> : <Landing />} />
+      <Route path="/login" element={import.meta.env.MODE === "demo" ? <Navigate replace to="/dashboard" /> : <Login />} />
 
       {/* Application */}
       <Route path="/dashboard" element={<DashboardLayout />}>

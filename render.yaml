@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: aquacycle-intelligence
+    runtime: node
+    plan: free
+    buildCommand: npm ci --prefix IoT-Water-Backend && npm ci --include=dev --prefix Iot-water-Frontend && npm run build --prefix Iot-water-Frontend
+    startCommand: npm start --prefix IoT-Water-Backend
+    healthCheckPath: /healthz
+    envVars:
+      - key: DEMO_MODE
+        value: "true"
+      - key: NODE_VERSION
+        value: "24"

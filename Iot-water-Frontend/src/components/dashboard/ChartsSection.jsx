@@ -53,7 +53,7 @@ export default function ChartsSection() {
       <div className="mb-8">
 
         <h2 className="text-3xl font-bold">
-          Live Sensor Trends
+          {import.meta.env.MODE === "demo" ? "Simulated Sensor Trends" : "Live Sensor Trends"}
         </h2>
 
         <p className="mt-2 text-slate-500">

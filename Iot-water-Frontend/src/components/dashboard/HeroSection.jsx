@@ -26,19 +26,19 @@ export default function HeroSection() {
     const systems = [
         {
             icon: Wifi,
-            label: "ESP32 Connected",
+            label: import.meta.env.MODE === "demo" ? "Simulated sensors" : "ESP32 Connected",
         },
         {
             icon: Cpu,
-            label: "Backend Online",
+            label: import.meta.env.MODE === "demo" ? "Browser demo" : "Backend Online",
         },
         {
             icon: Database,
-            label: "MongoDB Synced",
+            label: import.meta.env.MODE === "demo" ? "Sample history" : "MongoDB Synced",
         },
         {
             icon: Bot,
-            label: "Gemini Ready",
+            label: import.meta.env.MODE === "demo" ? "AI offline" : "Gemini Ready",
         },
     ];
 
@@ -60,7 +60,7 @@ export default function HeroSection() {
                     </p>
 
                     <h1 className="mt-2 text-5xl font-bold">
-                        AquaSense AI
+                        AquaCycle Intelligence
                     </h1>
 
                     <p className="mt-3 max-w-xl text-lg opacity-90">
@@ -119,7 +119,7 @@ export default function HeroSection() {
                         <div className="h-3 w-3 rounded-full bg-green-400 animate-pulse"></div>
 
                         <span className="font-medium">
-                            Live Monitoring
+                            {import.meta.env.MODE === "demo" ? "Demo mode" : "Live Monitoring"}
                         </span>
 
                     </div>

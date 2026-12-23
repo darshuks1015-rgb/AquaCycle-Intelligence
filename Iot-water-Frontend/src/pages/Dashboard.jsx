@@ -22,10 +22,10 @@ export default function Dashboard() {
 
       <ChartsSection />
 
-      <AIInsights />
+      {import.meta.env.MODE !== "demo" && <AIInsights />}
 
       {/* IoT Pipeline */}
-      <IoTPipeline />
+      {import.meta.env.MODE !== "demo" && <IoTPipeline />}
     </>
   );
 }

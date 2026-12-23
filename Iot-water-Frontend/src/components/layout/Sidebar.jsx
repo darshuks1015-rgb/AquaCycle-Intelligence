@@ -43,7 +43,7 @@ export default function Sidebar() {
       {/* Logo */}
       <div className="p-6 border-b">
         <h1 className="text-2xl font-bold text-blue-600">
-          AquaSense AI
+          AquaCycle Intelligence
         </h1>
 
         <p className="text-sm text-slate-500 mt-1">
@@ -84,7 +84,7 @@ export default function Sidebar() {
           </h2>
 
           <p className="mt-2 text-green-600">
-            🟢 All Systems Online
+            {import.meta.env.MODE === "demo" ? "Simulated readings" : "🟢 All Systems Online"}
           </p>
         </div>
       </div>

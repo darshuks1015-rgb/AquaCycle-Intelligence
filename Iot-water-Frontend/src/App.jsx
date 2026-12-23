@@ -23,7 +23,7 @@ function App() {
       <Route path="/dashboard" element={<DashboardLayout />}>
         <Route index element={<Dashboard />} />
         <Route path="analytics" element={<Analytics />} />
-        <Route path="ai" element={<AIAssistant />} />
+        <Route path="ai" element={import.meta.env.MODE === "demo" ? <section className="p-8"><h2 className="text-xl font-semibold">AI Assistant</h2><p>The demo uses simulated readings. Gemini is offline.</p></section> : <AIAssistant />} />
         <Route path="reports" element={<Reports />} />
         {/* <Route path="settings" element={<Settings />} /> */}
       </Route>

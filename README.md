@@ -1,5 +1,9 @@
 # AquaCycle Intelligence
 
+[Open the live AquaCycle demo](https://aquacycle-intelligence.vercel.app/)
+
+The Vercel demo runs on simulated readings. Device ingestion, database access, AI and notifications are offline. The deployment is a snapshot and must be redeployed after code changes.
+
 A React dashboard and Express API for monitoring pH, dissolved solids, humidity and temperature.
 
 ## Render demo

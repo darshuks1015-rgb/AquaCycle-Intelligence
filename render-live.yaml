@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: aquacycle-intelligence-live
+    runtime: node
+    plan: free
+    buildCommand: npm ci --prefix IoT-Water-Backend && npm ci --include=dev --prefix Iot-water-Frontend && npm run build --prefix Iot-water-Frontend
+    startCommand: npm start --prefix IoT-Water-Backend
+    healthCheckPath: /healthz
+    envVars:
+      - key: LIVE_DASHBOARD
+        value: "true"
+      - key: NODE_VERSION
+        value: "24"
+      - key: MONGODB_URI
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: ALERT_EMAIL
+        sync: false
+      - key: ALERT_FROM
+        sync: false
+      - key: TEMPERATURE_ALERT_THRESHOLD
+        sync: false
+      - key: ALERT_COOLDOWN_MINUTES
+        sync: false
+      - key: DAILY_REPORT_CRON
+        sync: false
+      - key: DAILY_REPORT_TIMEZONE
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: WHATSAPP_FROM
+        sync: false
+      - key: WHATSAPP_TO
+        sync: false
+      - key: DAILY_REPORT_CONTENT_SID
+        sync: false
+      - key: OPERATOR_PASSWORD
+        generateValue: true
+      - key: DEVICE_KEY
+        generateValue: true
